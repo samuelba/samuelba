@@ -1,4 +1,6 @@
 # Each [[card]] and [[tile]] becomes cards/<slug>-{light,dark}.svg.
+# A [[tile]] also becomes cards/<slug>-{small,wide,narrow}.svg, dark in both themes. The README picks
+# one by screen width so that two tiles always share a line in GitHub's profile column.
 
 [[card]]
 slug = "ukemi"

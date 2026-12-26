@@ -40,6 +40,7 @@ GLYPHS = {
     "package": '<g fill="none" stroke="{c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 21 7.3v9.4L12 21.5 3 16.7V7.3Z"/><path d="M3.3 7.5 12 12l8.7-4.5M12 12v9.3M7.5 4.9l8.8 4.7"/></g>',
 }
 CARD_W, TILE_W, H, INSET = 400, 198, 140, 4
+NARROW_W, SMALL_W, WIDE_W, BUTTON_H = 132, 136, 286, 70
 
 
 def load_face():
@@ -116,9 +117,9 @@ def document(width, height, body):
     )
 
 
-def panel(width, theme):
+def panel(width, theme, height=H, inset=INSET, radius=18):
     return (
-        f'<rect x="{INSET + 0.5}" y="{INSET + 0.5}" width="{width - 2 * INSET - 1}" height="{H - 2 * INSET - 1}" rx="18" '
+        f'<rect x="{inset + 0.5}" y="{inset + 0.5}" width="{width - 2 * inset - 1}" height="{height - 2 * inset - 1}" rx="{radius}" '
         f'fill="{theme["card"]}" stroke="{theme["line"]}" stroke-opacity="{theme["line_opacity"]}"/>'
     )
 
@@ -146,17 +147,43 @@ def card(spec, theme):
     return document(CARD_W, H, "".join(body))
 
 
-def tile(spec, theme):
+ARROW = '<path d="M-10 0h9v9M-1 0l-11 11" fill="none" stroke="{c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate({x} {y})"/>'
+
+
+def fit(string, size, weight, max_width):
+    text = Text(string, size, weight, -0.01 if weight > 400 else 0)
+    if text.width > max_width:
+        raise ValueError(f"Too wide for its tile: {string!r}")
+    return text
+
+
+def tile(spec, theme, width=TILE_W, left=24, name_size=18, text_size=14.5):
     glyph = GLYPHS[spec["glyph"]].format(c=theme["accent"])
-    arrow = f'<path d="M165 30h9v9M174 30l-11 11" fill="none" stroke="{theme["soft"]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+    space = width - 2 * left
     return document(
-        TILE_W,
+        width,
         H,
-        panel(TILE_W, theme)
-        + f'<g transform="translate(24 27)">{glyph}</g>'
+        panel(width, theme)
+        + f'<g transform="translate({left} 27)">{glyph}</g>'
+        + ARROW.format(c=theme["soft"], x=width - left + 1, y=30)
+        + fit(spec["name"], name_size, 650, space).svg(left, 88, theme["ink"])
+        + fit(spec["text"], text_size, 400, space).svg(left, 109, theme["soft"]),
+    )
+
+
+def button(spec, theme, width):
+    left = 15
+    space = width - 2 * left
+    glyph = GLYPHS[spec["glyph"]].format(c=theme["accent"])
+    arrow = ARROW.format(c=theme["soft"], x=width - left - 4, y=22) if width > SMALL_W else ""
+    return document(
+        width,
+        BUTTON_H,
+        panel(width, theme, BUTTON_H, 3, 14)
+        + f'<g transform="translate({left} 17) scale(0.7)">{glyph}</g>'
         + arrow
-        + Text(spec["name"], 18, 650, -0.01).svg(24, 88, theme["ink"])
-        + Text(spec["text"], 14.5, 400).svg(24, 109, theme["soft"]),
+        + fit(spec["name"], 15, 650, space - 24).svg(left + 24, 31, theme["ink"])
+        + fit(spec["text"], 12.5, 400, space).svg(left, 53, theme["soft"]),
     )
 
 
@@ -176,6 +203,10 @@ def main():
             images[f"{spec['slug']}-{theme_name}"] = card(spec, theme)
         for spec in specs["tile"]:
             images[f"{spec['slug']}-{theme_name}"] = tile(spec, theme)
+    for spec in specs["tile"]:
+        images[f"{spec['slug']}-small"] = button(spec, THEMES["dark"], SMALL_W)
+        images[f"{spec['slug']}-wide"] = button(spec, THEMES["dark"], WIDE_W)
+        images[f"{spec['slug']}-narrow"] = tile(spec, THEMES["dark"], NARROW_W, 14, 15.5, 12)
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir()
     for name, svg in images.items():
