@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 1000 1000">
+  <defs>
+    <clipPath id="body">
+      <path d="M0 1000V199.56h84.48L453.54 418.39a91.17 91.17 0 0 0 92.94.04L915.52 200H1000v800z"/>
+    </clipPath>
+  </defs>
+  <path d="M915.52 108.54v285.06c0 117.71-21.32 222.77-63.34 312.24-33.9 72.2-81.22 134.34-140.63 184.71-101.27 85.86-202.06 107.49-206.3 108.37l-5.25 1.08-5.26-1.08c-4.23-.88-105.03-22.51-206.31-108.37C229.03 840.17 181.73 778.04 147.81 705.84 105.78 616.37 84.48 511.31 84.48 393.6V108.54l14.3-7.14C107.06 97.25 303.8 0 500 0s392.94 97.25 401.22 101.4l14.3 7.14z" fill="#4d9abf"/>
+  <g class="inside">
+    <path d="M84.48 199.56L453.54 418.39a91.17 91.17 0 0 0 92.94.04L915.52 200z" fill="#2d6888"/>
+    <path class="flap" d="M84.48 199.56L453.54 418.39a91.17 91.17 0 0 0 92.94.04L915.52 200z" fill="#3f86aa"/>
+  </g>
+  <g class="letter">
+    <rect x="270" y="430" width="460" height="340" rx="28" fill="#fff"/>
+    <path
+      class="check"
+      d="M405 585l70 70 125-125"
+      pathLength="1"
+      fill="none"
+      stroke="#4d9abf"
+      stroke-width="58"
+      stroke-linecap="round"
+      stroke-linejoin="round"/>
+  </g>
+  <path d="M915.52 108.54v285.06c0 117.71-21.32 222.77-63.34 312.24-33.9 72.2-81.22 134.34-140.63 184.71-101.27 85.86-202.06 107.49-206.3 108.37l-5.25 1.08-5.26-1.08c-4.23-.88-105.03-22.51-206.31-108.37C229.03 840.17 181.73 778.04 147.81 705.84 105.78 616.37 84.48 511.31 84.48 393.6V108.54l14.3-7.14C107.06 97.25 303.8 0 500 0s392.94 97.25 401.22 101.4l14.3 7.14z" fill="#4d9abf" clip-path="url(#body)"/>
+  <path d="M84.48 285l355.37 211.44a117.63 117.63 0 0 0 120.3 0L915.52 285v-85L546.48 418.43a91.17 91.17 0 0 1-92.94-.04L84.48 199.56z" fill="#fff"/>
+  <path class="flap flap-front" d="M84.48 199.56L453.54 418.39a91.17 91.17 0 0 0 92.94.04L915.52 200z" fill="#4d9abf"/>
+  <style>
+
+  .flap {
+    transform-box: view-box;
+    transform-origin: 50% 20%;
+  }
+
+  .inside {
+    opacity: 0;
+  }
+
+  .check {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  .flap {
+    animation: dmarc-flap 5s infinite;
+  }
+
+  .flap-front {
+    animation-name: dmarc-flap, dmarc-flap-front;
+  }
+
+  .inside {
+    animation: dmarc-inside 5s step-end infinite;
+  }
+
+  .letter {
+    animation: dmarc-letter 5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+  }
+
+  .check {
+    animation: dmarc-check 5s ease-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .inside,
+    .flap,
+    .letter,
+    .check {
+      animation: none;
+    }
+  }
+
+  /* fold up past the hinge (scale crosses 0), then lie back foreshortened */
+  @keyframes dmarc-flap {
+    0%,
+    10% {
+      transform: scaleY(1);
+      animation-timing-function: ease-in;
+    }
+    17% {
+      transform: scaleY(0.001);
+      animation-timing-function: ease-out;
+    }
+    24%,
+    84% {
+      transform: scaleY(-0.6);
+      animation-timing-function: ease-in;
+    }
+    90% {
+      transform: scaleY(0.001);
+      animation-timing-function: ease-out;
+    }
+    96%,
+    100% {
+      transform: scaleY(1);
+    }
+  }
+
+  @keyframes dmarc-flap-front {
+    0%,
+    17% {
+      opacity: 1;
+    }
+    17.01%,
+    89.99% {
+      opacity: 0;
+    }
+    90%,
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes dmarc-inside {
+    0% {
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    96% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes dmarc-letter {
+    0%,
+    24% {
+      transform: translateY(0);
+    }
+    40% {
+      transform: translateY(-392px);
+    }
+    44%,
+    70% {
+      transform: translateY(-380px);
+    }
+    82%,
+    100% {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes dmarc-check {
+    0%,
+    42% {
+      stroke-dashoffset: 1;
+    }
+    54%,
+    72% {
+      stroke-dashoffset: 0;
+    }
+    80%,
+    100% {
+      stroke-dashoffset: 1;
+    }
+  }
+  </style>
+</svg>

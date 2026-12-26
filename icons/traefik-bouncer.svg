@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="12 14 104 104">
+  <defs>
+    <linearGradient id="frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7f5f0"/>
+      <stop offset="1" stop-color="#dcd6ca"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a2e37"/>
+      <stop offset="1" stop-color="#16181d"/>
+    </linearGradient>
+    <radialGradient id="ok"><stop offset="0" stop-color="#e9fff2"/><stop offset="0.45" stop-color="#6fdc9b"/><stop offset="1" stop-color="#2fa866"/></radialGradient>
+    <radialGradient id="bad"><stop offset="0" stop-color="#ffe0d4"/><stop offset="0.45" stop-color="#f0704a"/><stop offset="1" stop-color="#c93f18"/></radialGradient>
+    <clipPath id="view"><rect x="22" y="24" width="84" height="80" rx="6"/></clipPath>
+  </defs>
+  <rect x="14" y="20" width="100" height="96" rx="13" fill="#000" opacity="0.18"/>
+  <rect x="14" y="16" width="100" height="96" rx="13" fill="url(#frame)"/>
+  <rect x="22" y="24" width="84" height="80" rx="6" fill="url(#screen)"/>
+  <g clip-path="url(#view)">
+    <path d="M22 64H106" stroke="#3a3f4b" stroke-width="3" stroke-dasharray="3 5" stroke-linecap="round"/>
+    <circle class="req good" cx="40" cy="64" r="6.5" fill="url(#ok)"/>
+    <circle class="req banned" cx="40" cy="64" r="6.5" fill="url(#bad)"/>
+    <g stroke-linecap="round" stroke-width="8">
+      <path class="gate top" d="M70 34V60" stroke="#ffc861"/>
+      <path class="gate bottom" d="M70 68V94" stroke="#ffc861"/>
+    </g>
+  </g>
+  <style>
+    .good { animation: pass 5s linear infinite; }
+    .banned { animation: bounce 5s linear infinite; }
+    .top { animation: top 5s ease-in-out infinite; }
+    .bottom { animation: bottom 5s ease-in-out infinite; }
+    @keyframes pass { 0% { transform: translateX(-28px); } 45%, 100% { transform: translateX(78px); } }
+    @keyframes bounce {
+      0%, 48% { transform: translateX(-28px); animation-timing-function: linear; }
+      66% { transform: translateX(18px); animation-timing-function: cubic-bezier(0.1, 0.6, 0.4, 1); }
+      86%, 100% { transform: translate(-30px, 26px); }
+    }
+    @keyframes top { 0%, 10%, 36%, 65%, 71%, 100% { transform: translate(0, 0); } 18%, 28% { transform: translateY(-13px); } 68% { transform: translateX(3px); } }
+    @keyframes bottom { 0%, 10%, 36%, 65%, 71%, 100% { transform: translate(0, 0); } 18%, 28% { transform: translateY(13px); } 68% { transform: translateX(3px); } }
+    @media (prefers-reduced-motion: reduce) {
+      .good, .banned, .gate { animation: none; }
+      .good { transform: translateX(52px); }
+    }
+  </style>
+</svg>

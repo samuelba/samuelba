@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="sky" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3fae"/><stop offset="1" stop-color="#2c1748"/></linearGradient>
+    <linearGradient id="teal" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#49bac8"/><stop offset="1" stop-color="#229fad"/></linearGradient>
+    <linearGradient id="orange" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a62"/><stop offset="1" stop-color="#e4572e"/></linearGradient>
+    <clipPath id="desk"><rect x="6" y="10" width="116" height="108" rx="20"/></clipPath>
+  </defs>
+  <g clip-path="url(#desk)">
+    <rect x="6" y="10" width="116" height="108" fill="url(#sky)"/>
+    <g fill="#fff">
+      <circle class="star" cx="26" cy="42" r="2.4"/>
+      <circle class="star s2" cx="102" cy="36" r="2"/>
+      <circle class="star s3" cx="104" cy="82" r="2.4"/>
+      <circle class="star s4" cx="24" cy="84" r="1.8"/>
+    </g>
+    <g transform="rotate(-20 64 62)" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round">
+      <path d="M100 62a36 11 0 0 0-72 0"/>
+      <circle cx="64" cy="62" r="21" fill="url(#orange)" stroke="none"/>
+      <path d="M28 62a36 11 0 0 0 72 0"/>
+      <circle class="moon" r="6" fill="#f7e062" stroke="none"/>
+    </g>
+    <rect x="6" y="10" width="116" height="13" fill="url(#teal)"/>
+  </g>
+  <rect x="32" y="97" width="64" height="15" rx="7.5" fill="#fff" fill-opacity="0.22"/>
+  <g>
+    <rect class="app" x="39" y="100" width="9" height="9" rx="3" fill="#ffad00"/>
+    <rect class="app a2" x="53" y="100" width="9" height="9" rx="3" fill="#49bac8"/>
+    <rect class="app a3" x="67" y="100" width="9" height="9" rx="3" fill="#f7e062"/>
+    <rect class="app a4" x="81" y="100" width="9" height="9" rx="3" fill="#be6dee"/>
+  </g>
+  <style>
+    .moon { offset-path: path("M28 62a36 11 0 0 0 72 0"); animation: orbit 6s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+    .star { transform-box: fill-box; transform-origin: center; animation: twinkle 3s ease-in-out infinite; }
+    .s2 { animation-delay: -0.8s; } .s3 { animation-delay: -1.6s; } .s4 { animation-delay: -2.3s; }
+    .app { animation: hop 6s ease-in-out infinite; }
+    .a2 { animation-delay: 0.12s; } .a3 { animation-delay: 0.24s; } .a4 { animation-delay: 0.36s; }
+    @keyframes orbit {
+      0% { offset-distance: 0%; opacity: 0; transform: scale(0.4); }
+      8% { opacity: 1; }
+      35% { transform: scale(1); }
+      62% { opacity: 1; }
+      70%, 100% { offset-distance: 100%; opacity: 0; transform: scale(0.4); }
+    }
+    @keyframes twinkle { 50% { transform: scale(0.4); opacity: 0.5; } }
+    @keyframes hop { 0%, 72%, 84%, 100% { transform: translateY(0); } 78% { transform: translateY(-5px); } }
+    @media (prefers-reduced-motion: reduce) {
+      .moon, .star, .app { animation: none; }
+      .moon { offset-distance: 35%; }
+    }
+  </style>
+</svg>

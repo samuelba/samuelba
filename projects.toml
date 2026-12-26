@@ -1,0 +1,128 @@
+# Each [[card]] and [[tile]] becomes cards/<slug>-{light,dark}.svg.
+
+[[card]]
+slug = "ukemi"
+name = "Ukemi"
+text = "Jujutsu (jj) GUI for VS Code, Cursor and the desktop."
+label = "samuelba/ukemi"
+tech = "TypeScript"
+
+[[card]]
+slug = "dropshade"
+name = "Dropshade"
+text = "Quake style drop-down terminal for GNOME, COSMIC and KDE."
+label = "samuelba/dropshade"
+tech = "Rust"
+
+[[card]]
+slug = "kirie"
+name = "Kirie"
+text = "Screenshots and annotation for Wayland."
+label = "samuelba/kirie"
+tech = "Rust"
+
+[[card]]
+slug = "hotaru"
+name = "Hotaru"
+text = "A friendly network scanner for Linux."
+label = "samuelba/hotaru"
+tech = "Rust"
+
+[[card]]
+slug = "otonari"
+name = "Otonari"
+text = "A music player for Linux that brings Spotify and Sonos together."
+label = "samuelba/otonari"
+tech = "Rust"
+
+[[card]]
+slug = "dmarc"
+name = "DMARC Report Visualizer"
+text = "A web application to visualize and analyse DMARC reports."
+label = "samuelba/dmarc-report-visualizer"
+tech = "TypeScript"
+
+[[card]]
+slug = "multiplot"
+name = "ROS2 Multiplot"
+text = "Plots numeric ROS 2 message fields, live or from a rosbag."
+label = "samuelba/rqt_multiplot_plugin"
+tech = "C++"
+
+[[card]]
+slug = "cosmic-applets"
+name = "COSMIC Applets"
+text = "Weather, network, VPN, Syncthing, containers and more in the panel."
+label = "samuelba/cosmic-applets"
+tech = "Rust"
+
+[[card]]
+slug = "traefik-bouncer"
+name = "Traefik CrowdSec Bouncer"
+text = "A ForwardAuth bouncer that keeps banned IPs out of Traefik."
+label = "samuelba/traefik_crowdsec_bouncer"
+tech = "Rust"
+
+[[card]]
+slug = "fastzip"
+name = "fastzip-cli"
+text = "Compress and extract zip archives with fastzip on the command line."
+label = "samuelba/fastzip-cli"
+tech = "Go"
+
+[[card]]
+slug = "qr-scanner"
+name = "QR Scanner: Scan & Create"
+text = "Scan and create QR codes and barcodes, and keep a history."
+label = "Android app"
+tech = "Kotlin"
+
+[[card]]
+slug = "mybike"
+name = "myBike"
+text = "Your bikes, their parts, papers and service history in one tidy garage."
+label = "Android app"
+tech = "Kotlin"
+
+[[card]]
+slug = "cosmic-ubuntu"
+name = "COSMIC for Ubuntu 24.04"
+text = "Unofficial packages of the COSMIC desktop, ready to install with apt."
+label = "samuelba/cosmic-desktop-ubuntu-24.04"
+tech = "Shell"
+
+[[tile]]
+slug = "qr-scanner-play"
+glyph = "play"
+name = "Google Play"
+text = "Get the app"
+
+[[tile]]
+slug = "qr-scanner-repo"
+glyph = "github"
+name = "GitHub"
+text = "Source code"
+
+[[tile]]
+slug = "mybike-pro"
+glyph = "play"
+name = "myBike"
+text = "Full version"
+
+[[tile]]
+slug = "mybike-free"
+glyph = "play"
+name = "myBike lite"
+text = "Free version"
+
+[[tile]]
+slug = "cosmic-ubuntu-ppa"
+glyph = "package"
+name = "Launchpad"
+text = "Install from the PPA"
+
+[[tile]]
+slug = "cosmic-ubuntu-repo"
+glyph = "github"
+name = "GitHub"
+text = "Packaging source"

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a9a6c"/>
+      <stop offset="0.5" stop-color="#0e6a4e"/>
+      <stop offset="1" stop-color="#07453b"/>
+    </linearGradient>
+    <clipPath id="tile"><rect width="512" height="512" rx="77"/></clipPath>
+  </defs>
+  <rect width="512" height="512" rx="77" fill="url(#green)"/>
+  <g clip-path="url(#tile)" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity="0.45">
+    <path class="road" d="M-120 408H720" stroke-dasharray="70 50"/>
+  </g>
+  <g class="bike" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="128.5" cy="296" r="70.5" stroke-width="21"/>
+    <g class="wheel" style="transform-origin: 128.5px 296px" stroke-width="5" opacity="0.4"><path d="M128.5 296V234" transform="rotate(0 128.5 296)"/><path d="M128.5 296V234" transform="rotate(60 128.5 296)"/><path d="M128.5 296V234" transform="rotate(120 128.5 296)"/><path d="M128.5 296V234" transform="rotate(180 128.5 296)"/><path d="M128.5 296V234" transform="rotate(240 128.5 296)"/><path d="M128.5 296V234" transform="rotate(300 128.5 296)"/></g>
+    <circle cx="383" cy="296" r="70.5" stroke-width="21"/>
+    <g class="wheel" style="transform-origin: 383px 296px" stroke-width="5" opacity="0.4"><path d="M383 296V234" transform="rotate(0 383 296)"/><path d="M383 296V234" transform="rotate(60 383 296)"/><path d="M383 296V234" transform="rotate(120 383 296)"/><path d="M383 296V234" transform="rotate(180 383 296)"/><path d="M383 296V234" transform="rotate(240 383 296)"/><path d="M383 296V234" transform="rotate(300 383 296)"/></g>
+    <path stroke-width="19" d="M129 296L240 302L197 168M129 296L208 206H345M240 302L350 206M383 296L322 149H358C392 149 392 196 360 196"/>
+    <path stroke-width="27" d="M166 159H224"/>
+    <circle cx="240" cy="302" r="24" fill="#fff" stroke="none"/>
+  </g>
+  <style>
+    .wheel { animation: roll 2.4s linear infinite; }
+    .road { animation: road 1.2s linear infinite; }
+    .bike { animation: ride 1.2s ease-in-out infinite; }
+    @keyframes roll { to { transform: rotate(360deg); } }
+    @keyframes road { to { transform: translateX(-120px); } }
+    @keyframes ride { 50% { transform: translateY(-5px); } }
+    @media (prefers-reduced-motion: reduce) { .wheel, .road, .bike { animation: none; } }
+  </style>
+</svg>
