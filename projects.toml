@@ -38,6 +38,13 @@ label = "samuelba/otonari"
 tech = "Rust"
 
 [[card]]
+slug = "temoto"
+name = "Temoto"
+text = "A macro pad and control deck for Linux on your Android phone."
+label = "samuelba/temoto"
+tech = "Rust"
+
+[[card]]
 slug = "dmarc"
 name = "DMARC Report Visualizer"
 text = "A web application to visualize and analyse DMARC reports."

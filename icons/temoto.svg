@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="8 8 112 112">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a2e37"/>
+      <stop offset="1" stop-color="#16181d"/>
+    </linearGradient>
+    <linearGradient id="tile" gradientUnits="userSpaceOnUse" x1="0" y1="25" x2="0" y2="103">
+      <stop offset="0" stop-color="#fbf8f2"/>
+      <stop offset="1" stop-color="#dcd6ca"/>
+    </linearGradient>
+    <linearGradient id="seal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f08a4b"/>
+      <stop offset="1" stop-color="#e4572e"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="url(#body)"/>
+  <rect class="top" x="26.5" y="26.5" width="49" height="23" rx="6" fill="url(#tile)"/>
+  <rect class="right" x="78.5" y="26.5" width="23" height="49" rx="6" fill="url(#tile)"/>
+  <rect class="bottom" x="52.5" y="78.5" width="49" height="23" rx="6" fill="url(#tile)"/>
+  <rect class="left" x="26.5" y="52.5" width="23" height="49" rx="6" fill="url(#tile)"/>
+  <rect class="seal" x="52.5" y="52.5" width="23" height="23" rx="6" fill="url(#seal)"/>
+  <style>
+    /* the gaps between the tiles move, so all five change size and still fill the square */
+    .top { animation: temoto-top 6s cubic-bezier(0.6, 0, 0.2, 1) infinite; }
+    .right { animation: temoto-right 6s cubic-bezier(0.6, 0, 0.2, 1) infinite; }
+    .bottom { animation: temoto-bottom 6s cubic-bezier(0.6, 0, 0.2, 1) infinite; }
+    .left { animation: temoto-left 6s cubic-bezier(0.6, 0, 0.2, 1) infinite; }
+    .seal { animation: temoto-seal 6s cubic-bezier(0.6, 0, 0.2, 1) infinite; }
+    @keyframes temoto-top {
+      0%, 6%, 95%, 100% { x: 26.5px; y: 26.5px; width: 49px; height: 23px; }
+      18%, 25% { x: 26.5px; y: 26.5px; width: 58px; height: 14px; }
+      37%, 43% { x: 26.5px; y: 26.5px; width: 58px; height: 14px; }
+      55%, 61% { x: 26.5px; y: 26.5px; width: 58px; height: 14px; }
+      75%, 82% { x: 26.5px; y: 26.5px; width: 40px; height: 32px; }
+    }
+    @keyframes temoto-right {
+      0%, 6%, 95%, 100% { x: 78.5px; y: 26.5px; width: 23px; height: 49px; }
+      18%, 25% { x: 87.5px; y: 26.5px; width: 14px; height: 58px; }
+      37%, 43% { x: 87.5px; y: 26.5px; width: 14px; height: 58px; }
+      55%, 61% { x: 87.5px; y: 26.5px; width: 14px; height: 40px; }
+      75%, 82% { x: 69.5px; y: 26.5px; width: 32px; height: 58px; }
+    }
+    @keyframes temoto-bottom {
+      0%, 6%, 95%, 100% { x: 52.5px; y: 78.5px; width: 49px; height: 23px; }
+      18%, 25% { x: 43.5px; y: 87.5px; width: 58px; height: 14px; }
+      37%, 43% { x: 61.5px; y: 87.5px; width: 40px; height: 14px; }
+      55%, 61% { x: 61.5px; y: 69.5px; width: 40px; height: 32px; }
+      75%, 82% { x: 43.5px; y: 87.5px; width: 58px; height: 14px; }
+    }
+    @keyframes temoto-left {
+      0%, 6%, 95%, 100% { x: 26.5px; y: 52.5px; width: 23px; height: 49px; }
+      18%, 25% { x: 26.5px; y: 43.5px; width: 14px; height: 58px; }
+      37%, 43% { x: 26.5px; y: 43.5px; width: 32px; height: 58px; }
+      55%, 61% { x: 26.5px; y: 43.5px; width: 32px; height: 58px; }
+      75%, 82% { x: 26.5px; y: 61.5px; width: 14px; height: 40px; }
+    }
+    @keyframes temoto-seal {
+      0%, 6%, 95%, 100% { x: 52.5px; y: 52.5px; width: 23px; height: 23px; }
+      18%, 25% { x: 43.5px; y: 43.5px; width: 41px; height: 41px; }
+      37%, 43% { x: 61.5px; y: 43.5px; width: 23px; height: 41px; }
+      55%, 61% { x: 61.5px; y: 43.5px; width: 23px; height: 23px; }
+      75%, 82% { x: 43.5px; y: 61.5px; width: 23px; height: 23px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .top, .right, .bottom, .left, .seal { animation: none; }
+    }
+  </style>
+</svg>
