@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a404d"/>
+      <stop offset="1" stop-color="#1b1e25"/>
+    </linearGradient>
+    <linearGradient id="inside" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b2413"/>
+      <stop offset="1" stop-color="#a53a1c"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf8f2"/>
+      <stop offset="1" stop-color="#dcd6ca"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe7a8"/>
+      <stop offset="1" stop-color="#ffc861"/>
+    </linearGradient>
+    <linearGradient id="cord" gradientUnits="userSpaceOnUse" x1="0" y1="70" x2="0" y2="108">
+      <stop offset="0" stop-color="#f08a4b"/>
+      <stop offset="1" stop-color="#e4572e"/>
+    </linearGradient>
+    <clipPath id="opening">
+      <rect x="0" y="0" width="128" height="100"/>
+    </clipPath>
+  </defs>
+  <rect x="8" y="50" width="112" height="70" rx="14" fill="#000" opacity="0.18"/>
+  <path d="M20 40 H108 A8 8 0 0 1 116 47 L118 62 H10 L12 47 A8 8 0 0 1 20 40 Z" fill="url(#inside)"/>
+  <g clip-path="url(#opening)">
+    <rect class="gold" x="24" y="10" width="66" height="70" rx="6" fill="url(#gold)"/>
+    <g class="paper">
+      <rect x="32" y="19" width="72" height="70" rx="6" fill="url(#paper)"/>
+      <path d="M42 32 H80 M42 42 H94" stroke="#b9b1a2" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+  <rect x="8" y="54" width="112" height="62" rx="14" fill="url(#body)"/>
+  <rect x="20" y="57" width="88" height="2" rx="1" fill="#fff" opacity="0.22"/>
+  <path d="M8 81 H120 V89 H8 Z" fill="url(#cord)"/>
+  <g class="knot">
+    <path d="M61 88 L52 106 M67 88 L76 106" stroke="url(#cord)" stroke-width="7" stroke-linecap="round"/>
+    <rect x="54" y="75" width="20" height="20" rx="7" fill="#f7a06a"/>
+    <rect x="57" y="78" width="14" height="14" rx="5" fill="#e4572e"/>
+  </g>
+  <style>
+    .gold { animation: file-gold 5s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+    .paper { animation: file-paper 5s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+    .knot { transform-origin: 64px 85px; animation: tighten 5s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+    @keyframes file-gold {
+      0%, 12% { transform: translateY(0); }
+      28%, 56% { transform: translateY(52px); }
+      72% { transform: translateY(-3px); }
+      78%, 100% { transform: translateY(0); }
+    }
+    @keyframes file-paper {
+      0%, 20% { transform: translateY(0); }
+      36%, 62% { transform: translateY(44px); }
+      78% { transform: translateY(-3px); }
+      84%, 100% { transform: translateY(0); }
+    }
+    @keyframes tighten {
+      0%, 37% { transform: scale(1); }
+      43% { transform: scale(1.16); }
+      50%, 100% { transform: scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .gold, .paper, .knot { animation: none; }
+    }
+  </style>
+</svg>

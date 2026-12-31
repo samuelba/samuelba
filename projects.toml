@@ -17,6 +17,13 @@ label = "samuelba/dropshade"
 tech = "Rust"
 
 [[card]]
+slug = "fubako"
+name = "Fubako"
+text = "A file manager for Linux, made for COSMIC, GNOME and KDE."
+label = "samuelba/fubako"
+tech = "Rust"
+
+[[card]]
 slug = "kirie"
 name = "Kirie"
 text = "Screenshots and annotation for Wayland."
