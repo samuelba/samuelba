@@ -52,6 +52,13 @@ label = "samuelba/temoto"
 tech = "Rust"
 
 [[card]]
+slug = "furoshiki"
+name = "Furoshiki"
+text = "Adds, updates and cleanly removes AppImages on Linux."
+label = "samuelba/furoshiki"
+tech = "Rust"
+
+[[card]]
 slug = "dmarc"
 name = "DMARC Report Visualizer"
 text = "A web application to visualize and analyse DMARC reports."
